@@ -1,4 +1,4 @@
-# Control de dron con ESP32 (Informática II - Tema 9)
+# Control de dron con ESP32 (Informática II )
 
 Control de dron con **2 joysticks y un ESP32**. Funciona de dos formas a la vez:
 
