@@ -8,3 +8,26 @@ implementé la detección automática del puerto serie, una simulación tridimen
 por integración numérica de Euler, un detector estadístico de maniobras bruscas basado en distancia 
 euclídea en cuatro dimensiones y desvío estándar móvil, y un esquema doble de persistencia de datos
 en archivos separados por comas (eventos. csv y registros periódicos de telemetría).
+Aqui un resumen de cada bloque de codigo:
+
+
+
+ Etapa 1 — Clase Joystick y señal: ADC de 12 bits a 0–3,3 V (ADC_11db), promedio aritmético 
+(64 muestras al calibrar, 8 al leer) en variable long, zona muerta de 150 y normalización a 
+[-100, 100] con inversión opcional.
+
+ Etapa 2 — Control, BLE/serie y energía: Bucle no bloqueante cada 20 ms (50 Hz) 
+con millis(), envío por BleGamepad ([-32767, 32767]) y tramas J,... / EVT,... a 
+115200 baudios, comandos CMD,CAL y CMD,OFF (deep sleep despertable por pulsador en RTC).
+
+ Etapa 3 — Processing, 3D y detector: Autodetección de puerto serie con timeout de 4000 ms, simulación 
+P3D con dt acotado, filtro exponencial y Euler con trigonometría (yaw), y DetectorBrusco con distancia
+4D (> 900 u/s en 3 muestras → ST_PELIGRO) y desvío estándar (< 10 y < 160 u/s por 300 ms → ST_NORMAL).
+
+ Etapa 4 — CSV y Git: Persistencia en PC (sin saturar flash del ESP32) mediante Registro
+(eventos.csv en append y últimos 20 eventos) y TelemetriaCSV (telemetria_*.csv con flush cada 
+50 filas, pausa con G y cierre en exit()), más repo Git/GitHub con .gitignore para .pio/ y *.csv.
+
+
+
+Conclusiones y mejoras: Validación completa del flujo C++ ↔ Processing, con tres mejoras futuras: centros calibrados en NVS (Preferences), curvas exponenciales en normalizar() y modo replay desde CSV en DronMonitor.
