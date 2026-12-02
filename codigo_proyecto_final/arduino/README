@@ -1,0 +1,10 @@
+El presente README documenta el proceso incremental de diseño, programación y verificación 
+de un sistema compuesto por un mando físico basado en microcontrolador ESP32 y una aplicación 
+de escritorio desarrollada en Processing (DronMonitor) con la ayuda de Claude. 
+A lo largo de las distintas etapas de desarrollo resolví la lectura analógica de dos joysticks de doble eje, la calibración
+automática del punto neutro, la transmisión inalámbrica mediante Bluetooth Low Energy (BLE) bajo el perfil de gamepad 
+estándar y el envío simultáneo de telemetría estructurada por puerto serie a 115200 baudios. Del lado de la computadora 
+implementé la detección automática del puerto serie, una simulación tridimensional gobernada 
+por integración numérica de Euler, un detector estadístico de maniobras bruscas basado en distancia 
+euclídea en cuatro dimensiones y desvío estándar móvil, y un esquema doble de persistencia de datos
+en archivos separados por comas (eventos. csv y registros periódicos de telemetría).
